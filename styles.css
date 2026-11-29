@@ -1,0 +1,5 @@
+/* Calculator styles */
+body { font-family: Arial, sans-serif; max-width: 400px; margin: 50px auto; }
+.calculator { border: 1px solid #ccc; border-radius: 8px; padding: 20px; max-width: 400px; }
+input { width: 100%; padding: 10px; margin: 5px 0; box-sizing: border-box; }
+button { padding: 10px 20px; margin: 5px; cursor: pointer; }
