@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <title>Simple Calculator</title>
+</head>
+<body>
+  <h1>Calculator</h1>
+  <div class="calculator">
+    <input type="text" id="display" readonly>
+    <div>
+      <button onclick="clearDisplay()">C</button>
+      <button onclick="appendOperand('+')">+</button>
+      <button onclick="appendOperand('-')">-</button>
+    </div>
+    <div>
+      <button onclick="appendOperand('*')">×</button>
+      <button onclick="appendOperand('/')">÷</button>
+      <button onclick="calculate()">=</button>
+    </div>
+    <div>
+      <button onclick="appendOperand('7')">7</button>
+      <button onclick="appendOperand('8')">8</button>
+      <button onclick="appendOperand('9')">9</button>
+    </div>
+    <div>
+      <button onclick="appendOperand('4')">4</button>
+      <button onclick="appendOperand('5')">5</button>
+      <button onclick="appendOperand('6')">6</button>
+    </div>
+    <div>
+      <button onclick="appendOperand('1')">1</button>
+      <button onclick="appendOperand('2')">2</button>
+      <button onclick="appendOperand('3')">3</button>
+    </div>
+    <div>
+      <button onclick="appendOperand('0')">0</button>
+      <button onclick="appendDecimal()">.</button>
+    </div>
+  </div>
+  <script>
+    function appendOperand(val) { document.getElementById('display').value += val; }
+    function appendDecimal() { if (!document.getElementById('display').value.includes('.')) document.getElementById('display').value += '.'; }
+    function clearDisplay() { document.getElementById('display').value = ''; }
+    function calculate() { try { document.getElementById('display').value = eval(document.getElementById('display').value); } catch(e) { clearDisplay(); alert('Error'); } }
+  </script>
+</body>
+</html>
